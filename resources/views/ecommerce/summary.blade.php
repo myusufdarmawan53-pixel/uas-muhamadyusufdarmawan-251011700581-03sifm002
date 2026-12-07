@@ -1,9 +1,9 @@
 @extends('layouts.app')
 
-@section('title', 'Ringkasan Produk - Belanja Yuk!')
+@section('title', 'Ringkasan Produk - Darma Store')
 
 @section('content')
-<div class="container my-5">
+<div class="my-4">
     {{-- Tombol Navigasi Kembali ke Home --}}
     <div class="mb-4">
         <a href="{{ route('ecommerce.index') }}" class="btn btn-outline-secondary btn-sm">
@@ -17,7 +17,7 @@
         <p class="text-muted">Tabel ringkasan seluruh koleksi busana yang tersedia di <strong>Darma Store</strong></p>
     </div>
 
-    {{-- Kartu Ringkasan Statistik --}}
+    {{-- Kartu Ringkasan --}}
     <div class="row g-3 mb-4 justify-content-center">
         <div class="col-md-4 col-sm-6">
             <div class="card shadow-sm border-0 text-center py-3">
@@ -30,14 +30,12 @@
     {{-- Filter Kategori --}}
     <div class="card border-0 shadow-sm mb-4">
         <div class="card-body d-flex flex-wrap align-items-center justify-content-between gap-3">
-            <div class="d-flex align-items-center gap-2">
-                <i class="bi bi-funnel-fill text-primary fs-5"></i>
-                <label for="categoryFilter" class="fw-bold text-dark mb-0">Filter Kategori:</label>
+            <div>
+                <label for="categoryFilter" class="fw-bold text-dark mb-0">Filter Kategori Baju:</label>
             </div>
             <div class="col-md-4 col-12">
                 <select id="categoryFilter" class="form-select border-primary shadow-sm">
                     <option value="all">-- Semua Kategori --</option>
-                    {{-- Mengambil daftar kategori unik dari data produk --}}
                     @foreach ($products->pluck('category')->unique() as $category)
                         <option value="{{ Str::slug($category) }}">{{ $category }}</option>
                     @endforeach
@@ -70,9 +68,9 @@
                             <tr class="product-row" data-category="{{ Str::slug($item->category) }}">
                                 <td class="text-center fw-bold row-number">{{ $index + 1 }}</td>
                                 <td class="text-center">
-                                    <img src="{{ asset('assets/images/' . $item->image) }}" 
-                                         alt="{{ $item->name }}" 
-                                         class="rounded" 
+                                    <img src="{{ asset('assets/images/' . $item->image) }}"
+                                         alt="{{ $item->name }}"
+                                         class="rounded"
                                          style="width: 60px; height: 60px; object-fit: cover;">
                                 </td>
                                 <td class="fw-semibold text-dark">{{ $item->name }}</td>
@@ -98,8 +96,7 @@
                                 </td>
                             </tr>
                         @endforelse
-                        
-                        {{-- Baris khusus jika hasil filter tidak ditemukan --}}
+
                         <tr id="noMatchRow" style="display: none;">
                             <td colspan="7" class="text-center py-4 text-muted fs-6">
                                 Tidak ada produk pakaian untuk kategori yang dipilih.
@@ -111,8 +108,9 @@
         </div>
     </div>
 </div>
+@endsection
 
-{{-- Script JS untuk logika Filter --}}
+@push('scripts')
 <script>
     document.addEventListener('DOMContentLoaded', function () {
         const categoryFilter = document.getElementById('categoryFilter');
@@ -130,23 +128,15 @@
                 if (selectedCategory === 'all' || rowCategory === selectedCategory) {
                     row.style.display = '';
                     visibleCount++;
-                    // Update penomoran tabel agar tetap urut (1, 2, 3...)
                     row.querySelector('.row-number').textContent = visibleCount;
                 } else {
                     row.style.display = 'none';
                 }
             });
 
-            // Tampilkan pesan kosong jika tidak ada produk yang cocok
-            if (visibleCount === 0) {
-                noMatchRow.style.display = '';
-            } else {
-                noMatchRow.style.display = 'none';
-            }
-
-            // Update statistik total produk sesuai filter
+            noMatchRow.style.display = visibleCount === 0 ? '' : 'none';
             totalCountEl.textContent = visibleCount + ' Pakaian';
         });
     });
 </script>
-@endsection
+@endpush

@@ -3,13 +3,13 @@
 @section('title', 'Profile Toko - ' . $toko['nama'])
 
 @section('content')
-<div class="row justify-content-center">
+<div class="row justify-content-center my-4">
     <div class="col-md-7">
         <div class="card shadow-sm border-0">
             <div class="card-header bg-white text-center py-4">
                 <div class="d-flex justify-content-center mb-3">
-                    <img src="{{ asset('img/logo_darmastore.jpeg') }}"
-                        alt="Logo Darma Store"
+                    <img src="{{ asset('img/' . ($toko['logo'] ?? 'logo_darmastore.jpeg')) }}"
+                        alt="Logo {{ $toko['nama'] }}"
                         class="rounded-circle"
                         style="width: 120px; height: 120px; object-fit: cover;">
                 </div>

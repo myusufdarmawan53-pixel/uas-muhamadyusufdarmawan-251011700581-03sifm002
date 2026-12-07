@@ -1,14 +1,14 @@
 @extends('layouts.app')
 
-@section('title', 'About - Darma Store')
+@section('title', 'About - ' . ($profil->nama_toko ?? 'Darma Store'))
 
 @section('content')
-<div class="row justify-content-center">
+<div class="row justify-content-center my-4">
     <div class="col-md-8">
         <div class="card shadow-sm border-0 p-4 mb-4">
-            <h2 class="fw-bold text-dark mb-3">Tentang Darma Store</h2>
+            <h2 class="fw-bold text-dark mb-3">Tentang {{ $profil->nama_toko ?? 'Darma Store' }}</h2>
             <p class="text-secondary lh-base">
-                <strong>Darma Store</strong> adalah platform e-commerce busana modern yang berkomitmen menghadirkan aneka pilihan pakaian berkualitas tinggi, mulai dari kaos kasual, kemeja rapi, outerwear hangat, hingga dress dan pakaian formal modern dengan harga yang terjangkau.
+                {{ $profil->tentang ?? 'Darma Store adalah platform e-commerce busana modern yang berkomitmen menghadirkan aneka pilihan pakaian berkualitas tinggi, mulai dari kaos kasual, kemeja rapi, outerwear hangat, hingga dress dan pakaian formal modern dengan harga yang terjangkau.' }}
             </p>
             <p class="text-secondary lh-base">
                 Kami percaya bahwa setiap orang berhak tampil percaya diri dengan pakaian yang nyaman, modis, dan tahan lama. Setiap produk yang kami sediakan telah melewati kurasi kualitas bahan yang cermat agar nyaman digunakan untuk aktivitas sehari-hari maupun acara khusus.
@@ -41,7 +41,7 @@
             <hr class="my-4">
 
             <div class="small text-muted">
-                <strong>Catatan Akademik:</strong> Aplikasi e-commerce Darma Store ini dikembangkan oleh <strong>Muhamad Yusuf Darmawan</strong> (NIM: <strong>251011700581</strong>) sebagai pemenuhan Ujian Tengah Semester (UTS) mata kuliah Pemrograman Web pada Program Studi Sistem Informasi, Universitas Pamulang.
+                <strong>Catatan Akademik:</strong> Aplikasi company profile &amp; e-commerce {{ $profil->nama_toko ?? 'Darma Store' }} ini dikembangkan oleh <strong>{{ $profil->pemilik ?? 'Muhamad Yusuf Darmawan' }}</strong> (NIM: <strong>{{ $profil->nim ?? '251011700581' }}</strong>) untuk mata kuliah Pemrograman Web / Rekayasa Web pada Program Studi Sistem Informasi, Universitas Pamulang.
             </div>
         </div>
     </div>

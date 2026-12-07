@@ -1,47 +1,48 @@
-{{-- Navbar Minimalis Modern (Inspirasi E-Commerce Scandinavian / ECOSHOP) --}}
-<nav class="navbar navbar-expand-lg navbar-custom sticky-top">
+{{-- Navigasi Utama Frontend (mengikuti pola navbar belajar-laravel tanpa CDN) --}}
+<nav class="navbar navbar-expand-lg navbar-dark bg-primary shadow-sm mb-4">
     <div class="container">
-        {{-- Logo & Brand Toko --}}
-        <a class="navbar-brand navbar-brand-custom d-flex align-items-center gap-1" href="{{ url('/') }}">
-            DARMA<span>STORE</span>
-        </a>
+        {{-- Logo & Nama Toko --}}
+        <a class="navbar-brand fw-bold" href="{{ url('/') }}">Darma Store</a>
 
-        {{-- Tombol Mobile Menu --}}
-        <button class="navbar-toggler border-0 shadow-none" type="button" data-bs-toggle="collapse" data-bs-target="#navbarDarma">
-            <i class="bi bi-list fs-2 text-dark"></i>
+        {{-- Tombol Menu Mobile --}}
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav" aria-controls="navbarNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
         </button>
 
-        {{-- Menu Navigasi Tengah & Kanan --}}
-        <div class="collapse navbar-collapse" id="navbarDarma">
-            <ul class="navbar-nav mx-auto mb-2 mb-lg-0 gap-lg-3">
+        {{-- Daftar Menu Navigasi --}}
+        <div class="collapse navbar-collapse" id="navbarNav">
+            <ul class="navbar-nav ms-auto align-items-lg-center">
                 <li class="nav-item">
-                    <a href="{{ url('/') }}" class="nav-link nav-link-custom {{ Request::is('/') ? 'active' : '' }}">
-                        Home
-                    </a>
+                    <a href="{{ url('/') }}" class="nav-link {{ Request::is('/') ? 'active fw-bold' : '' }}">Home</a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ url('/ringkasan') }}" class="nav-link nav-link-custom {{ Request::is('ringkasan*') ? 'active' : '' }}">
-                        Ringkasan
-                    </a>
+                    <a href="{{ url('/ringkasan') }}" class="nav-link {{ Request::is('ringkasan*') ? 'active fw-bold' : '' }}">Ringkasan</a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ url('/profile') }}" class="nav-link nav-link-custom {{ Request::is('profile*') ? 'active' : '' }}">
-                        Profile
-                    </a>
+                    <a href="{{ url('/artikel') }}" class="nav-link {{ Request::is('artikel*') ? 'active fw-bold' : '' }}">Artikel</a>
                 </li>
                 <li class="nav-item">
-                    <a href="{{ url('/about') }}" class="nav-link nav-link-custom {{ Request::is('about*') ? 'active' : '' }}">
-                        About
-                    </a>
+                    <a href="{{ url('/galeri') }}" class="nav-link {{ Request::is('galeri*') ? 'active fw-bold' : '' }}">Galeri</a>
                 </li>
+                <li class="nav-item">
+                    <a href="{{ url('/profile') }}" class="nav-link {{ Request::is('profile*') ? 'active fw-bold' : '' }}">Profile</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url('/about') }}" class="nav-link {{ Request::is('about*') ? 'active fw-bold' : '' }}">About</a>
+                </li>
+                <li class="nav-item">
+                    <a href="{{ url('/admin') }}" class="nav-link {{ Request::is('admin*') ? 'active fw-bold' : '' }}">Admin</a>
+                </li>
+                @auth
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a href="{{ route('logout') }}" class="btn btn-danger btn-sm fw-semibold">Logout</a>
+                    </li>
+                @else
+                    <li class="nav-item ms-lg-2 mt-2 mt-lg-0">
+                        <a href="{{ route('login') }}" class="btn btn-light btn-sm text-primary fw-semibold {{ Request::is('login*') ? 'active' : '' }}">Login</a>
+                    </li>
+                @endauth
             </ul>
-
-            {{-- Ikon Cepat Kanan (User & Info UTS) --}}
-            <div class="d-flex align-items-center gap-3">
-                <button type="button" class="btn btn-sm btn-outline-dark rounded-pill px-3 py-1 fw-bold" style="font-size: 0.78rem;" data-bs-toggle="modal" data-bs-target="#modalIdentitas">
-                    <i class="bi bi-person-badge me-1"></i> NIM: 251011700581
-                </button>
-            </div>
         </div>
     </div>
 </nav>
